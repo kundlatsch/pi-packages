@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment and local overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# Pi agent state belongs in ~/.pi/agent, never in this repository
+auth.json
+sessions/
+.pi/

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Reject staged files that belong to Pi's agent directory or look like secrets.
+# Enable once per clone: git config core.hooksPath .githooks
+
+sensitive=$(git diff --cached --name-only --diff-filter=ACMR | grep -Ei \
+  '(^|/)(auth\.json|sessions/|\.pi/|npm/|models-store\.json|.*\.log|\.env|\.env\..*)$' \
+  | grep -vE '(^|/)\.env\.example$' || true)
+
+if [ -n "$sensitive" ]; then
+  echo "pre-commit: refusing to commit sensitive files:" >&2
+  echo "$sensitive" | sed 's/^/  - /' >&2
+  echo "If this is intentional, stage with --no-verify only after checking for credentials." >&2
+  exit 1
+fi
+
+# Fail on large accidental binaries (for example a pasted screenshot committed by mistake).
+large=$(git diff --cached --name-only --diff-filter=ACMR | while read -r file; do
+  [ -f "$file" ] || continue
+  size=$(wc -c < "$file")
+  [ "$size" -gt 1048576 ] && echo "$file ($size bytes)"
+done)
+if [ -n "$large" ]; then
+  echo "pre-commit: refusing to commit files larger than 1 MiB:" >&2
+  echo "$large" | sed 's/^/  - /' >&2
+  exit 1
+fi

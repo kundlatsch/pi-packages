@@ -1,0 +1,22 @@
+{
+  "name": "pi-shell-panel",
+  "version": "0.1.0",
+  "description": "A shell overlay inside Pi: run commands and read their output without leaving or minimizing the TUI.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "shell",
+    "terminal",
+    "overlay"
+  ],
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}

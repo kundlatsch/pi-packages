@@ -1,0 +1,22 @@
+{
+  "name": "pi-screenshot-paste",
+  "version": "0.1.0",
+  "description": "Paste clipboard images (screenshots) into Pi prompts as attachments.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "clipboard",
+    "screenshot",
+    "image"
+  ],
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}
